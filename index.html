@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angga Wira Laksana — Mobile, Web &amp; IoT Developer</title>
+  <meta name="description" content="Portofolio resmi Angga Wira Laksana — Electrical Engineer, Mobile Developer (Kotlin, Flutter, React Native), Web Developer (Laravel, JS, PostgreSQL), dan IoT Engineer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Background Grid & Ambient Glows -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Floating Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Angga Wira Laksana Home">
+        <span class="brand-mark">
+          <span class="brand-bracket">&lt;</span>AWL<span class="brand-slash">/&gt;</span>
+        </span>
+        <span class="brand-sub">Angga W. Laksana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-section="about"><span class="nav-idx">01.</span> <span data-i18n="nav.about">Tentang</span></a>
+        <a href="#experience" class="nav-link" data-section="experience"><span class="nav-idx">02.</span> <span data-i18n="nav.experience">Pengalaman</span></a>
+        <a href="#projects" class="nav-link" data-section="projects"><span class="nav-idx">03.</span> <span data-i18n="nav.projects">Proyek</span></a>
+        <a href="#stack" class="nav-link" data-section="stack"><span class="nav-idx">04.</span> <span data-i18n="nav.stack">Tech Stack</span></a>
+        <a href="#contact" class="nav-link" data-section="contact"><span class="nav-idx">05.</span> <span data-i18n="nav.contact">Kontak</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="icon-pill" type="button" title="Switch Language (ID / EN)" aria-label="Switch Language">
+          <span class="lang-badge" id="lang-label">ID</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-alt" id="lang-alt">EN</span>
+        </button>
+        <button id="cmd-trigger" class="cmd-btn" type="button" title="Open Command Palette (Ctrl+K)" aria-label="Open Command Palette">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span data-i18n="nav.cmd">Menu</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <a href="#about" class="mobile-link"><span class="nav-idx">01.</span> <span data-i18n="nav.about">Tentang</span></a>
+      <a href="#experience" class="mobile-link"><span class="nav-idx">02.</span> <span data-i18n="nav.experience">Pengalaman</span></a>
+      <a href="#projects" class="mobile-link"><span class="nav-idx">03.</span> <span data-i18n="nav.projects">Proyek</span></a>
+      <a href="#stack" class="mobile-link"><span class="nav-idx">04.</span> <span data-i18n="nav.stack">Tech Stack</span></a>
+      <a href="#contact" class="mobile-link"><span class="nav-idx">05.</span> <span data-i18n="nav.contact">Kontak</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+      <canvas id="circuit-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill reveal">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.status">Tersedia untuk Proyek Mobile, Web &amp; IoT • Cirebon, ID</span>
+          </div>
+
+          <div class="terminal-prompt-line reveal" style="--delay: 0.06s">
+            <span class="prompt-user">angga@dev</span>:<span class="prompt-path">~/portfolio</span>$ <span class="prompt-cmd">./init --mode=full-stack-iot</span>
+          </div>
+
+          <h1 class="hero-title reveal" style="--delay: 0.12s">
+            <span data-i18n="hero.title1">Merancang</span>
+            <span class="text-maroon-glow" data-i18n="hero.title2">Mobile, Web</span>
+            <span data-i18n="hero.title3">&amp; Sistem Terkoneksi.</span>
+          </h1>
+
+          <div class="role-rotator reveal" style="--delay: 0.18s">
+            <span class="role-prefix">&gt;_</span>
+            <span id="typed-role">Mobile Developer • Kotlin · Flutter · React Native</span>
+            <span class="cursor-blink" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-desc reveal" style="--delay: 0.24s" data-i18n="hero.desc">
+            Saya <strong>Angga Wira Laksana</strong>, Sarjana Teknik Elektro Universitas Padjadjaran yang memadukan rekayasa perangkat lunak modern (Mobile &amp; Web) dengan pemahaman mendalam tentang perangkat keras elektronik dan Internet of Things (IoT).
+          </p>
+
+          <div class="hero-cta reveal" style="--delay: 0.3s">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <span data-i18n="hero.ctaProjects">Jelajahi Proyek</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary magnetic">
+              <span data-i18n="hero.ctaContact">Hubungi Saya</span>
+            </a>
+            <button type="button" id="copy-email-hero" class="btn btn-ghost" title="Copy Email Address">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>anggawiralaksana001@gmail.com</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics reveal" style="--delay: 0.36s">
+            <div class="metric-item">
+              <span class="metric-value">6<span class="text-maroon">+</span></span>
+              <span class="metric-label" data-i18n="hero.m1">Peran &amp; Proyek IT</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value">3.22</span>
+              <span class="metric-label" data-i18n="hero.m2">IPK Teknik Elektro Unpad</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value">5<span class="text-maroon">+</span></span>
+              <span class="metric-label" data-i18n="hero.m3">Bahasa Pemrograman Inti</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Developer IDE + Sleek Suit Portrait + Interactive CLI -->
+        <div class="hero-visual reveal" style="--delay: 0.2s">
+          <div class="ide-window spotlight-card">
+            <div class="ide-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-maroon"></span>
+                <span class="dot dot-grey"></span>
+                <span class="dot dot-white"></span>
+              </div>
+              <div class="ide-tabs" role="tablist">
+                <button class="ide-tab active" data-tab="portrait" role="tab" aria-selected="true">profile.tsx</button>
+                <button class="ide-tab" data-tab="config" role="tab" aria-selected="false">angga.config.ts</button>
+                <button class="ide-tab" data-tab="terminal" role="tab" aria-selected="false">bash — cli</button>
+              </div>
+              <div class="ide-badge">
+                <span class="badge-dot"></span> LIVE
+              </div>
+            </div>
+
+            <!-- Tab 1: Sleek Portrait Showcase -->
+            <div class="ide-panel active" id="tab-portrait">
+              <div class="hero-portrait-wrap">
+                <img src="assets/profile-suit.jpg" alt="Angga Wira Laksana — Software and Electrical Engineer" class="hero-portrait-img" />
+                <div class="portrait-vignette"></div>
+
+                <div class="hud-chip hud-top-left">
+                  <span class="hud-dot"></span>
+                  <span>Cirebon, West Java</span>
+                </div>
+
+                <div class="hud-chip hud-top-right">
+                  <span>B.Eng • Unpad</span>
+                </div>
+
+                <div class="portrait-overlay-card">
+                  <div class="overlay-code-line">
+                    <span class="code-key">focus</span>: [<span class="code-str">"Mobile"</span>, <span class="code-str">"Web"</span>, <span class="code-str">"IoT"</span>]
+                  </div>
+                  <div class="overlay-tags">
+                    <span>Kotlin</span>
+                    <span>Flutter</span>
+                    <span>Laravel</span>
+                    <span>C / C++</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Syntax-Highlighted Config -->
+            <div class="ide-panel" id="tab-config">
+              <pre class="code-view"><code><span class="c-kw">export const</span> <span class="c-var">developer</span> = {
+  <span class="c-prop">name</span>: <span class="c-str">"Angga Wira Laksana"</span>,
+  <span class="c-prop">base</span>: <span class="c-str">"Cirebon, Indonesia"</span>,
+  <span class="c-prop">education</span>: {
+    <span class="c-prop">university</span>: <span class="c-str">"Padjadjaran University"</span>,
+    <span class="c-prop">major</span>: <span class="c-str">"Electrical Engineering"</span>,
+    <span class="c-prop">cgpa</span>: <span class="c-num">3.22</span>,
+  },
+  <span class="c-prop">languages</span>: [<span class="c-str">"Kotlin"</span>, <span class="c-str">"JS"</span>, <span class="c-str">"PHP"</span>, <span class="c-str">"C"</span>, <span class="c-str">"C++"</span>],
+  <span class="c-prop">frameworks</span>: [<span class="c-str">"Laravel"</span>, <span class="c-str">"Flutter"</span>, <span class="c-str">"React Native"</span>],
+  <span class="c-prop">databases</span>: [<span class="c-str">"PostgreSQL"</span>, <span class="c-str">"MySQL"</span>, <span class="c-str">"Firebase"</span>],
+  <span class="c-prop">latestBuild</span>: <span class="c-str">"1 Sen Wallet (User &amp; Admin Apps)"</span>,
+  <span class="c-prop">openToWork</span>: <span class="c-bool">true</span>
+};</code></pre>
+            </div>
+
+            <!-- Tab 3: Interactive Developer Terminal -->
+            <div class="ide-panel" id="tab-terminal">
+              <div class="mini-terminal">
+                <div class="terminal-output" id="terminal-output">
+                  <div class="term-line term-muted">Welcome to AnggaOS v2.6.0 — Interactive Developer CLI</div>
+                  <div class="term-line term-muted">Klik perintah cepat di bawah atau ketik <span class="term-accent">help</span>:</div>
+                </div>
+                <div class="terminal-quick-cmds">
+                  <button type="button" class="quick-cmd" data-cmd="whoami">whoami</button>
+                  <button type="button" class="quick-cmd" data-cmd="skills">skills</button>
+                  <button type="button" class="quick-cmd" data-cmd="projects">projects</button>
+                  <button type="button" class="quick-cmd" data-cmd="contact">contact</button>
+                  <button type="button" class="quick-cmd" data-cmd="clear">clear</button>
+                </div>
+                <form class="terminal-input-row" id="terminal-form">
+                  <span class="term-prompt">$</span>
+                  <input type="text" id="terminal-input" placeholder="ketik perintah (help, whoami, skills...)" autocomplete="off" spellcheck="false" />
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE TECH MARQUEE -->
+    <section class="marquee-strip" aria-label="Technology Highlights">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>KOTLIN</span><span class="m-dot">◆</span>
+          <span>FLUTTER</span><span class="m-dot">◆</span>
+          <span>REACT NATIVE</span><span class="m-dot">◆</span>
+          <span>LARAVEL FILAMENT</span><span class="m-dot">◆</span>
+          <span>CODEIGNITER</span><span class="m-dot">◆</span>
+          <span>JAVASCRIPT</span><span class="m-dot">◆</span>
+          <span>POSTGRESQL</span><span class="m-dot">◆</span>
+          <span>FIREBASE</span><span class="m-dot">◆</span>
+          <span>C / C++</span><span class="m-dot">◆</span>
+          <span>ARDUINO &amp; IOT</span><span class="m-dot">◆</span>
+          <span>DOCKER</span><span class="m-dot">◆</span>
+          <span>MYSQL</span><span class="m-dot">◆</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>KOTLIN</span><span class="m-dot">◆</span>
+          <span>FLUTTER</span><span class="m-dot">◆</span>
+          <span>REACT NATIVE</span><span class="m-dot">◆</span>
+          <span>LARAVEL FILAMENT</span><span class="m-dot">◆</span>
+          <span>CODEIGNITER</span><span class="m-dot">◆</span>
+          <span>JAVASCRIPT</span><span class="m-dot">◆</span>
+          <span>POSTGRESQL</span><span class="m-dot">◆</span>
+          <span>FIREBASE</span><span class="m-dot">◆</span>
+          <span>C / C++</span><span class="m-dot">◆</span>
+          <span>ARDUINO &amp; IOT</span><span class="m-dot">◆</span>
+          <span>DOCKER</span><span class="m-dot">◆</span>
+          <span>MYSQL</span><span class="m-dot">◆</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & BENTO GALLERY SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">01 // ABOUT &amp; ENGINEERING DNA</span>
+          <h2 class="section-title" data-i18n="about.title">Menjembatani Perangkat Keras, Backend, hingga Aplikasi Mobile.</h2>
+          <p class="section-sub" data-i18n="about.sub">Kombinasi latar belakang Teknik Elektro dan pengalaman pengembangan perangkat lunak end-to-end.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Bento 1: Bio Card -->
+          <article class="bento-card bento-bio spotlight-card reveal">
+            <div class="card-kicker">
+              <span class="kicker-icon">{ }</span>
+              <span data-i18n="about.bioTag">PROFIL SINGKAT</span>
+            </div>
+            <h3 data-i18n="about.bioHead">Developer Multi-Disiplin dari Cirebon, Jawa Barat</h3>
+            <p data-i18n="about.bioText1">
+              Lulusan Sarjana Teknik Elektro Universitas Padjadjaran (IPK 3.22) dengan fokus kuat pada pengembangan aplikasi Mobile dan Web, serta ketertarikan mendalam pada desain perangkat keras elektronik dan ekosistem Internet of Things (IoT).
+            </p>
+            <p data-i18n="about.bioText2">
+              Terbiasa membangun sistem dari hulu ke hilir: mulai dari merancang skema database PostgreSQL/MySQL/Firebase, mengembangkan backend Laravel &amp; API, merilis aplikasi Android ke Google Play Store, hingga memprogram mikrokontroler robot riset.
+            </p>
+            <div class="bio-highlights">
+              <div class="hl-box">
+                <span class="hl-label" data-i18n="about.hl1Label">Pendidikan</span>
+                <span class="hl-val">S1 Teknik Elektro — Unpad</span>
+              </div>
+              <div class="hl-box">
+                <span class="hl-label" data-i18n="about.hl2Label">Akademik</span>
+                <span class="hl-val">Asisten Dosen Mobile Dev (2022)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 2: Graduation Photo Card (Maroon Toga!) -->
+          <article class="bento-card bento-photo-grad spotlight-card reveal" style="--delay: 0.08s">
+            <img src="assets/profile-grad.jpg" alt="Wisuda Sarjana Teknik Elektro Universitas Padjadjaran - Angga Wira Laksana" class="bento-img bento-img-top" />
+            <div class="bento-photo-overlay">
+              <span class="photo-badge-maroon">UNIVERSITAS PADJADJARAN</span>
+              <h4>B.Eng Electrical Engineering</h4>
+              <p data-i18n="about.gradCaption">Lulusan Teknik Elektro • IPK 3.22 • Asisten Dosen Pengembangan Aplikasi Mobile</p>
+            </div>
+          </article>
+
+          <!-- Bento 3: Beyond Terminal Interactive Photo Switcher -->
+          <article class="bento-card bento-gallery spotlight-card reveal" style="--delay: 0.12s">
+            <div class="gallery-header">
+              <span class="card-kicker-sm" data-i18n="about.galleryTag">MOMEN &amp; KOLABORASI</span>
+              <div class="gallery-pills">
+                <button type="button" class="gal-btn active" data-photo="outdoor" data-i18n="about.gal1">Eksplorasi</button>
+                <button type="button" class="gal-btn" data-photo="batik" data-i18n="about.gal2">Akademik</button>
+              </div>
+            </div>
+            <div class="gallery-stage">
+              <img src="assets/profile-outdoor.jpg" alt="Angga Wira Laksana Outdoor" class="gal-img active" id="gal-outdoor" />
+              <img src="assets/profile-batik.jpg" alt="Angga Wira Laksana mengenakan batik" class="gal-img" id="gal-batik" />
+              <div class="gallery-caption" id="gal-caption" data-i18n="about.galCap1">
+                Adaptif di lapangan maupun di balik layar — siap menghadapi tantangan teknis baru.
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 4: Architecture Bridge -->
+          <article class="bento-card bento-arch spotlight-card reveal" style="--delay: 0.16s">
+            <div class="card-kicker">
+              <span class="kicker-icon">⚡</span>
+              <span data-i18n="about.archTag">ARSITEKTUR KEAHLIAN</span>
+            </div>
+            <h3 data-i18n="about.archHead">Full-Spectrum Engineering</h3>
+            <div class="arch-layers">
+              <div class="arch-node">
+                <span class="arch-layer-id">L1 // CLIENT APPS</span>
+                <div class="arch-title">Kotlin • Flutter • React Native • JS</div>
+              </div>
+              <div class="arch-connector" aria-hidden="true"><span></span></div>
+              <div class="arch-node arch-node-maroon">
+                <span class="arch-layer-id">L2 // BACKEND &amp; DATA</span>
+                <div class="arch-title">Laravel (Filament) • CodeIgniter • PostgreSQL • Firebase</div>
+              </div>
+              <div class="arch-connector" aria-hidden="true"><span></span></div>
+              <div class="arch-node">
+                <span class="arch-layer-id">L3 // HARDWARE &amp; INFRA</span>
+                <div class="arch-title">C / C++ • Arduino IoT • Docker • WSL • Hostinger</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 5: Organizations & Leadership -->
+          <article class="bento-card bento-org spotlight-card reveal" style="--delay: 0.2s">
+            <div class="card-kicker">
+              <span class="kicker-icon">◈</span>
+              <span data-i18n="about.orgTag">ORGANISASI &amp; KEPEMIMPINAN</span>
+            </div>
+            <h3 data-i18n="about.orgHead">Aktif di Riset Robotik &amp; Himpunan Mahasiswa</h3>
+            <ul class="org-list">
+              <li>
+                <span class="org-dot"></span>
+                <span data-i18n="about.org1"><strong>Head of Regeneration Department</strong> — Himpunan Mahasiswa Teknik Elektro Unpad</span>
+              </li>
+              <li>
+                <span class="org-dot"></span>
+                <span data-i18n="about.org2"><strong>Staff of R&amp;D Technology (Robotics Division)</strong> — Universitas Padjadjaran</span>
+              </li>
+              <li>
+                <span class="org-dot"></span>
+                <span data-i18n="about.org3"><strong>Staff of COVID Robot Team</strong> — Riset Robot Penanganan COVID-19</span>
+              </li>
+              <li>
+                <span class="org-dot"></span>
+                <span data-i18n="about.org4"><strong>Staff of Regeneration Department</strong> — Himpunan Mahasiswa Teknik Elektro</span>
+              </li>
+              <li>
+                <span class="org-dot"></span>
+                <span data-i18n="about.org5"><strong>Staff of Resource Dev., Students &amp; Organizations</strong> — Ikatan Mahasiswa Cirebon</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE GIT-LOG SECTION -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <span class="section-tag">02 // EXPERIENCE.LOG</span>
+            <h2 class="section-title" data-i18n="exp.title">Riwayat Rekayasa &amp; Pengalaman Kerja</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter Experience">
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="exp.fAll">Semua</button>
+            <button type="button" class="filter-btn" data-filter="mobile-web" data-i18n="exp.fMob">Mobile &amp; Web</button>
+            <button type="button" class="filter-btn" data-filter="backend-erp" data-i18n="exp.fBack">Backend &amp; ERP</button>
+            <button type="button" class="filter-btn" data-filter="iot-infra" data-i18n="exp.fIot">IoT &amp; IT Infra</button>
+          </div>
+        </div>
+
+        <div class="git-timeline">
+          <!-- Item 1: 1 Sen -->
+          <article class="commit-item spotlight-card reveal" data-category="mobile-web backend-erp">
+            <div class="commit-rail" aria-hidden="true">
+              <span class="commit-node active"></span>
+            </div>
+            <div class="commit-body">
+              <div class="commit-top">
+                <div class="commit-meta">
+                  <span class="commit-hash">feat/1sen-2026</span>
+                  <span class="commit-year">2026</span>
+                </div>
+                <span class="commit-badge">Mobile &amp; Full-Stack</span>
+              </div>
+              <h3 class="commit-role">Developer — <span class="text-white">1 Sen</span></h3>
+              <ul class="commit-bullets">
+                <li data-i18n="exp.1sen1">Mengembangkan website utama 1Sen serta membuat landing page untuk 1 Sen Wallet.</li>
+                <li data-i18n="exp.1sen2">Membangun aplikasi mobile 1 Sen Wallet untuk pengguna dan aplikasi mobile terpisah untuk admin.</li>
+                <li data-i18n="exp.1sen3">Merancang dan mengelola struktur database 1 Sen Wallet serta melakukan hosting backend di Hostinger.</li>
+                <li data-i18n="exp.1sen4">Menjalankan pengujian di Google Play Store hingga proses deployment aplikasi ke produksi.</li>
+              </ul>
+              <div class="commit-tags">
+                <span>Mobile App</span><span>Play Store Deployment</span><span>Database Design</span><span>Hostinger</span><span>Landing Page</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2: PT Tiga Pilar Integrasi -->
+          <article class="commit-item spotlight-card reveal" data-category="iot-infra">
+            <div class="commit-rail" aria-hidden="true">
+              <span class="commit-node"></span>
+            </div>
+            <div class="commit-body">
+              <div class="commit-top">
+                <div class="commit-meta">
+                  <span class="commit-hash">infra/oto-upgrade-2025</span>
+                  <span class="commit-year">2025</span>
+                </div>
+                <span class="commit-badge">Hardware &amp; IT Deployment</span>
+              </div>
+              <h3 class="commit-role">Engineer — <span class="text-white">PT Tiga Pilar Integrasi</span> <span class="role-sub">(Deploy Upgrade PC OTO Group)</span></h3>
+              <ul class="commit-bullets">
+                <li data-i18n="exp.tpi1">Melaksanakan upgrade PC di berbagai cabang OTO Group: penggantian HDD ke SSD baru dan penambahan kapasitas RAM.</li>
+                <li data-i18n="exp.tpi2">Melakukan backup penuh dan migrasi data (Drive C, D, email, bookmarks, favorites) ke SSD baru tanpa kehilangan data.</li>
+                <li data-i18n="exp.tpi3">Mengonfigurasi drive mapping jaringan, shared printers, dan scanners untuk operasional cabang.</li>
+                <li data-i18n="exp.tpi4">Instalasi &amp; aktivasi Windows, Microsoft Office, aplikasi esensial, serta konfigurasi proxy pada Office, Edge, dan Firefox.</li>
+              </ul>
+              <div class="commit-tags">
+                <span>Hardware Upgrade</span><span>SSD Migration</span><span>Network Drive Mapping</span><span>Proxy Config</span><span>Enterprise IT</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3: PT Panarub Industry -->
+          <article class="commit-item spotlight-card reveal" data-category="mobile-web backend-erp">
+            <div class="commit-rail" aria-hidden="true">
+              <span class="commit-node"></span>
+            </div>
+            <div class="commit-body">
+              <div class="commit-top">
+                <div class="commit-meta">
+                  <span class="commit-hash">feat/panarub-scheduler</span>
+                  <span class="commit-year">2024</span>
+                </div>
+                <span class="commit-badge">Web App, PostgreSQL &amp; ERP</span>
+              </div>
+              <h3 class="commit-role">Junior IT Specialist — <span class="text-white">PT Panarub Industry</span></h3>
+              <ul class="commit-bullets">
+                <li data-i18n="exp.pan1">Membangun aplikasi planning &amp; scheduling multi-company dengan fitur CRUD, login/register, eksplorasi Laravel (Filament, Orchid, Nova, Backpack), dan implementasi layout menggunakan Laravel Filament.</li>
+                <li data-i18n="exp.pan2">Mengintegrasikan FullCalendar.io dan Frappe Gantt JS untuk penjadwalan tugas interaktif (drag-and-drop terinspirasi Frepple) dengan database PostgreSQL via DBeaver.</li>
+                <li data-i18n="exp.pan3">Menangani operasional senior backup: manajemen akun user, input &amp; koreksi data via SQL queries, serta pengelolaan sistem SAP dan MES (Manufacturing Execution System).</li>
+                <li data-i18n="exp.pan4">Mengeksplorasi dan menjalankan Frepple (C &amp; Python + PostgreSQL) di localhost menggunakan WSL dan Docker.</li>
+              </ul>
+              <div class="commit-tags">
+                <span>Laravel Filament</span><span>PostgreSQL</span><span>FullCalendar.io</span><span>Frappe Gantt JS</span><span>Docker / WSL</span><span>SAP &amp; MES</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 4: Prosa.Ai -->
+          <article class="commit-item spotlight-card reveal" data-category="mobile-web backend-erp">
+            <div class="commit-rail" aria-hidden="true">
+              <span class="commit-node"></span>
+            </div>
+            <div class="commit-body">
+              <div class="commit-top">
+                <div class="commit-meta">
+                  <span class="commit-hash">intern/prosa-conversa</span>
+                  <span class="commit-year">2022</span>
+                </div>
+                <span class="commit-badge">Mobile &amp; Backend Intern</span>
+              </div>
+              <h3 class="commit-role">Mobile &amp; Backend Developer (Intern) — <span class="text-white">Prosa.Ai</span></h3>
+              <ul class="commit-bullets">
+                <li data-i18n="exp.pro1">Mengembangkan aplikasi mobile Message Board dengan fitur CRUD penuh, registrasi/login, status feed publik, komentar antar pengguna, serta profil &amp; daftar pengguna.</li>
+                <li data-i18n="exp.pro2">Mengintegrasikan Conversa Omnichannel Prosa SDK menggunakan React Native serta membuat Animated Transitions pada modul InApp.</li>
+                <li data-i18n="exp.pro3">Menangani backend import learning package ke dalam chatbot Prosa Conversa.</li>
+              </ul>
+              <div class="commit-tags">
+                <span>React Native</span><span>Prosa Conversa SDK</span><span>Animated Transitions</span><span>Chatbot Backend</span><span>CRUD</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 5: Robot Covid -->
+          <article class="commit-item spotlight-card reveal" data-category="iot-infra">
+            <div class="commit-rail" aria-hidden="true">
+              <span class="commit-node"></span>
+            </div>
+            <div class="commit-body">
+              <div class="commit-top">
+                <div class="commit-meta">
+                  <span class="commit-hash">iot/covid-robot-drawer</span>
+                  <span class="commit-year">2020–2023</span>
+                </div>
+                <span class="commit-badge">Robotics, Firmware &amp; IoT</span>
+              </div>
+              <h3 class="commit-role">Smart Drawer Developer — <span class="text-white">Robot Covid Research Project</span></h3>
+              <ul class="commit-bullets">
+                <li data-i18n="exp.rob1">Merancang sistem laci pintar (Smart Drawer) pada robot riset penanganan COVID-19.</li>
+                <li data-i18n="exp.rob2">Mengintegrasikan kontrol laci fisik dengan antarmuka pengguna grafis (GUI) pada robot.</li>
+                <li data-i18n="exp.rob3">Memprogram logika operasi robot menggunakan Arduino IDE dan Visual Studio Code serta menyimpan status laci secara real-time ke Firebase.</li>
+              </ul>
+              <div class="commit-tags">
+                <span>Arduino IDE</span><span>C / C++</span><span>Robot GUI</span><span>Firebase Realtime</span><span>VS Code</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 6: Lecturer Assistant -->
+          <article class="commit-item spotlight-card reveal" data-category="mobile-web">
+            <div class="commit-rail" aria-hidden="true">
+              <span class="commit-node"></span>
+            </div>
+            <div class="commit-body">
+              <div class="commit-top">
+                <div class="commit-meta">
+                  <span class="commit-hash">edu/unpad-assistant</span>
+                  <span class="commit-year">2022</span>
+                </div>
+                <span class="commit-badge">Academic &amp; Mentoring</span>
+              </div>
+              <h3 class="commit-role">Lecturer Assistant — <span class="text-white">Universitas Padjadjaran</span></h3>
+              <ul class="commit-bullets">
+                <li data-i18n="exp.lec1">Menyampaikan materi dan membimbing mahasiswa pada mata kuliah Pengembangan Aplikasi Mobile (Mobile Application Development).</li>
+              </ul>
+              <div class="commit-tags">
+                <span>Mobile Development</span><span>Teaching</span><span>Android</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">03 // FEATURED ENGINEERING WORK</span>
+          <h2 class="section-title" data-i18n="proj.title">Proyek Pilihan &amp; Studi Kasus</h2>
+          <p class="section-sub" data-i18n="proj.sub">Klik kartu proyek untuk melihat detail arsitektur, teknologi, dan kontribusi teknis.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: 1 Sen Wallet -->
+          <article class="project-card spotlight-card reveal" data-project="1sen">
+            <div class="project-preview preview-1sen">
+              <div class="mock-ui-bar">
+                <span></span><span></span><span></span>
+                <span class="mock-url">1sen-wallet.app</span>
+              </div>
+              <div class="mock-1sen-grid">
+                <div class="mock-phone">
+                  <div class="mock-phone-notch"></div>
+                  <div class="mock-balance">1 SEN WALLET</div>
+                  <div class="mock-card-maroon">USER APP</div>
+                  <div class="mock-lines"><span></span><span></span></div>
+                </div>
+                <div class="mock-phone mock-phone-admin">
+                  <div class="mock-phone-notch"></div>
+                  <div class="mock-balance">ADMIN PANEL</div>
+                  <div class="mock-card-grey">PLAY STORE</div>
+                  <div class="mock-lines"><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="proj-year">2026</span>
+                <span class="proj-type">Mobile + Web + Backend</span>
+              </div>
+              <h3>1 Sen Wallet Ecosystem</h3>
+              <p data-i18n="proj.p1Desc">Ekosistem lengkap dompet digital: aplikasi mobile User &amp; Admin, website utama, landing page, perancangan database, hosting backend Hostinger, hingga rilis Google Play Store.</p>
+              <div class="proj-tags">
+                <span>Mobile User &amp; Admin</span><span>Database</span><span>Play Store</span><span>Hostinger</span>
+              </div>
+              <button type="button" class="proj-inspect-btn" data-project="1sen">
+                <span data-i18n="proj.inspect">Lihat Arsitektur</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: Panarub Scheduler -->
+          <article class="project-card spotlight-card reveal" data-project="panarub" style="--delay: 0.08s">
+            <div class="project-preview preview-panarub">
+              <div class="mock-ui-bar">
+                <span></span><span></span><span></span>
+                <span class="mock-url">filament.panarub.internal</span>
+              </div>
+              <div class="mock-gantt">
+                <div class="gantt-row"><span class="g-label">Line A</span><div class="g-bar g-w70"></div></div>
+                <div class="gantt-row"><span class="g-label">Line B</span><div class="g-bar g-w50 g-offset"></div></div>
+                <div class="gantt-row"><span class="g-label">QC</span><div class="g-bar g-w40 g-maroon"></div></div>
+                <div class="gantt-row"><span class="g-label">MES</span><div class="g-bar g-w60"></div></div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="proj-year">2024</span>
+                <span class="proj-type">Enterprise Web &amp; ERP</span>
+              </div>
+              <h3>Planning &amp; Gantt Scheduler</h3>
+              <p data-i18n="proj.p2Desc">Aplikasi perencanaan produksi multi-company dengan Laravel Filament, PostgreSQL, FullCalendar.io, dan Frappe Gantt JS drag-and-drop yang terinspirasi dari Frepple.</p>
+              <div class="proj-tags">
+                <span>Laravel Filament</span><span>PostgreSQL</span><span>Frappe Gantt</span><span>Docker</span>
+              </div>
+              <button type="button" class="proj-inspect-btn" data-project="panarub">
+                <span data-i18n="proj.inspect">Lihat Arsitektur</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Prosa.Ai Conversa -->
+          <article class="project-card spotlight-card reveal" data-project="prosa" style="--delay: 0.14s">
+            <div class="project-preview preview-prosa">
+              <div class="mock-ui-bar">
+                <span></span><span></span><span></span>
+                <span class="mock-url">conversa-sdk.react-native</span>
+              </div>
+              <div class="mock-chat">
+                <div class="chat-bubble chat-left">SDK Init: Conversa Omnichannel ✓</div>
+                <div class="chat-bubble chat-right">Animated InApp Transition →</div>
+                <div class="chat-bubble chat-left">Learning Package Imported</div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="proj-year">2022</span>
+                <span class="proj-type">React Native &amp; AI SDK</span>
+              </div>
+              <h3>Message Board &amp; Conversa SDK</h3>
+              <p data-i18n="proj.p3Desc">Aplikasi social message board (CRUD, status, komentar, profil) serta integrasi Conversa Omnichannel Prosa SDK di React Native dengan animasi transisi &amp; chatbot backend.</p>
+              <div class="proj-tags">
+                <span>React Native</span><span>Prosa SDK</span><span>Animations</span><span>Chatbot</span>
+              </div>
+              <button type="button" class="proj-inspect-btn" data-project="prosa">
+                <span data-i18n="proj.inspect">Lihat Arsitektur</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: COVID Robot Smart Drawer -->
+          <article class="project-card spotlight-card reveal" data-project="robot" style="--delay: 0.2s">
+            <div class="project-preview preview-robot">
+              <div class="mock-ui-bar">
+                <span></span><span></span><span></span>
+                <span class="mock-url">iot://robot-covid/drawer</span>
+              </div>
+              <div class="mock-iot">
+                <div class="iot-box">
+                  <span class="iot-led"></span>
+                  <span>DRAWER_01: OPEN</span>
+                </div>
+                <div class="iot-arrow">⇄ Firebase Sync ⇄</div>
+                <div class="iot-box iot-box-gui">
+                  <span>ROBOT GUI</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="proj-year">2020–2023</span>
+                <span class="proj-type">IoT, Robotics &amp; Firmware</span>
+              </div>
+              <h3>COVID Robot Smart Drawer</h3>
+              <p data-i18n="proj.p4Desc">Sistem laci pintar untuk robot riset medis COVID-19 yang menghubungkan mekanisme aktuator Arduino dengan GUI robot serta sinkronisasi state real-time di Firebase.</p>
+              <div class="proj-tags">
+                <span>Arduino IDE</span><span>C / C++</span><span>GUI</span><span>Firebase</span>
+              </div>
+              <button type="button" class="proj-inspect-btn" data-project="robot">
+                <span data-i18n="proj.inspect">Lihat Arsitektur</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & CERTIFICATES SECTION -->
+    <section id="stack" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">04 // TECH STACK &amp; CREDENTIALS</span>
+          <h2 class="section-title" data-i18n="stack.title">Kemampuan Teknis, Tools &amp; Sertifikasi</h2>
+          <p class="section-sub" data-i18n="stack.sub">Teknologi yang saya gunakan sehari-hari untuk membangun produk yang andal.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-card-head">
+              <span class="stack-icon">01</span>
+              <h3 data-i18n="stack.c1">Bahasa &amp; Mobile</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="chip chip-primary">Kotlin</span>
+              <span class="chip chip-primary">Flutter</span>
+              <span class="chip chip-primary">React Native</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">PHP</span>
+              <span class="chip">C</span>
+              <span class="chip">C++</span>
+              <span class="chip">Python (Frepple)</span>
+            </div>
+          </div>
+
+          <div class="stack-card spotlight-card reveal" style="--delay: 0.08s">
+            <div class="stack-card-head">
+              <span class="stack-icon">02</span>
+              <h3 data-i18n="stack.c2">Web Frameworks &amp; UI</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="chip chip-primary">Laravel</span>
+              <span class="chip chip-primary">Laravel Filament</span>
+              <span class="chip">Orchid / Nova / Backpack</span>
+              <span class="chip">CodeIgniter</span>
+              <span class="chip">FullCalendar.io</span>
+              <span class="chip">Frappe Gantt JS</span>
+            </div>
+          </div>
+
+          <div class="stack-card spotlight-card reveal" style="--delay: 0.14s">
+            <div class="stack-card-head">
+              <span class="stack-icon">03</span>
+              <h3 data-i18n="stack.c3">Database &amp; DevOps</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="chip chip-primary">PostgreSQL</span>
+              <span class="chip chip-primary">MySQL</span>
+              <span class="chip chip-primary">Firebase</span>
+              <span class="chip">DBeaver</span>
+              <span class="chip">Docker</span>
+              <span class="chip">WSL</span>
+              <span class="chip">Hostinger</span>
+              <span class="chip">GitHub &amp; GitLab</span>
+            </div>
+          </div>
+
+          <div class="stack-card spotlight-card reveal" style="--delay: 0.2s">
+            <div class="stack-card-head">
+              <span class="stack-icon">04</span>
+              <h3 data-i18n="stack.c4">Hardware, IoT &amp; Enterprise</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="chip chip-primary">Arduino IDE</span>
+              <span class="chip chip-primary">IoT Systems</span>
+              <span class="chip">Electronic Hardware</span>
+              <span class="chip">Android Studio</span>
+              <span class="chip">VS Code</span>
+              <span class="chip">SAP &amp; MES</span>
+              <span class="chip">Google Play Console</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificates Banner -->
+        <div class="cert-strip reveal">
+          <div class="cert-item spotlight-card">
+            <div class="cert-badge">CERTIFIED</div>
+            <div>
+              <h4>Mobile Developer</h4>
+              <p data-i18n="stack.cert1">Sertifikasi Kompetensi Pengembangan Aplikasi Mobile</p>
+            </div>
+          </div>
+          <div class="cert-item spotlight-card">
+            <div class="cert-badge">CERTIFIED</div>
+            <div>
+              <h4>Web Developer</h4>
+              <p data-i18n="stack.cert2">Sertifikasi Kompetensi Pengembangan Aplikasi Web</p>
+            </div>
+          </div>
+          <div class="cert-item spotlight-card">
+            <div class="cert-badge cert-badge-dark">B.ENG</div>
+            <div>
+              <h4>Padjadjaran University</h4>
+              <p data-i18n="stack.cert3">S1 Teknik Elektro • IPK 3.22 • Cirebon, Jawa Barat</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-wrapper spotlight-card reveal">
+          <div class="contact-info">
+            <span class="section-tag">05 // LET'S BUILD SOMETHING</span>
+            <h2 class="section-title" data-i18n="contact.title">Siap Berkolaborasi untuk Proyek Anda.</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Terbuka untuk peluang Full-Time, Freelance, maupun kolaborasi pengembangan Aplikasi Mobile, Web, Backend, dan Sistem IoT.
+            </p>
+
+            <div class="contact-cards">
+              <div class="c-card">
+                <div>
+                  <span class="c-label">EMAIL</span>
+                  <a href="mailto:anggawiralaksana001@gmail.com" class="c-value">anggawiralaksana001@gmail.com</a>
+                </div>
+                <button type="button" class="copy-mini-btn" data-copy="anggawiralaksana001@gmail.com" title="Copy Email">Copy</button>
+              </div>
+
+              <div class="c-card">
+                <div>
+                  <span class="c-label">WHATSAPP / PHONE</span>
+                  <a href="https://wa.me/6282115159172" target="_blank" rel="noopener noreferrer" class="c-value">+62 821-1515-9172</a>
+                </div>
+                <button type="button" class="copy-mini-btn" data-copy="+6282115159172" title="Copy Phone">Copy</button>
+              </div>
+
+              <div class="c-card">
+                <div>
+                  <span class="c-label">LINKEDIN</span>
+                  <a href="https://www.linkedin.com/in/anggawiralaksana" target="_blank" rel="noopener noreferrer" class="c-value">linkedin.com/in/anggawiralaksana</a>
+                </div>
+                <a href="https://www.linkedin.com/in/anggawiralaksana" target="_blank" rel="noopener noreferrer" class="copy-mini-btn">Open ↗</a>
+              </div>
+
+              <div class="c-card">
+                <div>
+                  <span class="c-label" data-i18n="contact.locLabel">LOKASI</span>
+                  <span class="c-value">Cirebon, West Java, Indonesia</span>
+                </div>
+                <span class="loc-pin">ID</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-header">
+              <span class="term-prompt">$</span>
+              <span>compose_message.sh</span>
+            </div>
+            <div class="form-group">
+              <label for="sender-name" data-i18n="contact.fName">Nama / Perusahaan</label>
+              <input type="text" id="sender-name" required placeholder="Contoh: Budi — Tech Recruiter" />
+            </div>
+            <div class="form-group">
+              <label for="sender-subject" data-i18n="contact.fSubj">Topik Proyek / Posisi</label>
+              <input type="text" id="sender-subject" required placeholder="Contoh: Mobile App Developer / Proyek Web Laravel" />
+            </div>
+            <div class="form-group">
+              <label for="sender-msg" data-i18n="contact.fMsg">Pesan</label>
+              <textarea id="sender-msg" rows="4" required placeholder="Ceritakan kebutuhan proyek atau peluang kerja sama..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-mode="whatsapp">
+                <span data-i18n="contact.sendWa">Kirim via WhatsApp</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+              </button>
+              <button type="button" id="send-email-btn" class="btn btn-secondary">
+                <span data-i18n="contact.sendEmail">Kirim via Email</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark">&lt;AWL/&gt;</span>
+        <span class="footer-copy">© 2026 Angga Wira Laksana. Crafted in Maroon, Black &amp; Dark Grey.</span>
+      </div>
+      <div class="footer-right">
+        <a href="#hero">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT INSPECTOR MODAL -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="commit-hash" id="modal-tag">project/architecture</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close Modal">✕</button>
+      </div>
+      <h3 id="modal-title">Project Title</h3>
+      <p class="modal-subtitle" id="modal-subtitle"></p>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-tags" id="modal-tags"></div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmd-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-box">
+      <div class="cmd-search-row">
+        <span class="term-prompt">&gt;</span>
+        <input type="text" id="cmd-input" placeholder="Ketik perintah atau bagian tujuan (about, experience, projects, copy email, switch lang)..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmd-list"></ul>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
